@@ -1,0 +1,23 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "사단법인 한국반려동물기업협회 홈페이지 미리보기",
+    "author": "KACA"
+  },
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "features": { "networking": true },
+  "login": true,
+  "steps": [
+    { "step": "setSiteLanguage", "language": "ko_KR" },
+    {
+      "step": "installTheme",
+      "themeData": { "resource": "url", "url": "https://lymkr.github.io/kaca-preview/kaca-theme.zip" },
+      "options": { "activate": true }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require_once '/wordpress/wp-load.php'; wp_set_current_user( 1 ); kaca_seed_basics(); $d = kaca_seed_data(); foreach ( $d['pages'] as $p ) { kaca_seed_page( $p ); } kaca_seed_menu( false ); foreach ( $d['press'] as $p ) { kaca_seed_press( $p ); } foreach ( $d['activities'] as $a ) { kaca_seed_activity( $a ); } foreach ( $d['members'] as $m ) { kaca_seed_member( $m ); } update_option( 'kaca_seeded', 1 ); set_theme_mod( 'kaca_coming_soon', false ); flush_rewrite_rules(); echo 'done';"
+    }
+  ]
+}
